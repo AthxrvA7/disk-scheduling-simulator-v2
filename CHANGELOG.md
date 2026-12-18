@@ -15,6 +15,8 @@ Restructured from a single script into a tested package.
 - Charts: seek-sequence diagrams, comparison bars, head position over time.
 - JSON input files; JSON and CSV export.
 - `--no-count-jump` option for C-SCAN/C-LOOK.
+- `--explain`: prints every move with the rule that caused it (e.g. SSTF lists the
+  candidates it compared).
 - `--algorithms` to run a subset; `--summary` for the table only; `list` command.
 - 478 automated tests, ruff linting, GitHub Actions CI on Python 3.11-3.13.
 - Documentation: architecture, algorithm guide with worked examples.

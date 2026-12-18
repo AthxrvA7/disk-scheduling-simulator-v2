@@ -24,10 +24,20 @@ def test_old_style_flags_still_work(capsys):
     assert "[C-SCAN]" in capsys.readouterr().out
 
 
-def test_subset_and_summary(capsys):
+def test_subset_summary_and_explain(capsys):
     assert main(["run", *TEXTBOOK_ARGS, "-a", "fcfs,c-look", "--summary"]) == 0
     out = capsys.readouterr().out
     assert "[FCFS]" not in out and "C-LOOK" in out and "SSTF" not in out
+    # --explain: every move with its reason
+    assert main(["run", *TEXTBOOK_ARGS, "--explain"]) == 0
+    out = " ".join(capsys.readouterr().out.split())  # ignore line wrapping
+    assert "[SSTF]" in out and "nearest pending: 65 (12), 67 (14), 37 (16)" in out
+    assert "still travels to the disk end (0)" in out           # SCAN boundary
+    assert "reverse at the last request" in out                  # LOOK turn
+    assert "return jump to the other end (199)" in out           # C-SCAN
+    assert "Total head movement = 208 cylinders" in out          # LOOK total
+    assert main(["run", *TEXTBOOK_ARGS, "-a", "cscan", "--explain", "--no-count-jump"]) == 0
+    assert "jump not counted" in capsys.readouterr().out
 
 
 def test_bad_input_exits_with_code_1(capsys):
@@ -96,3 +106,4 @@ def test_all_chart_and_csv_outputs(tmp_path):
     assert main(["dynamic", "--runs", "2", "--requests", "40", "--plot", str(tmp_path)]) == 0
     for name in ("b.csv", "b.png", "dynamic_timeline.png", "dynamic_waits.png", "dynamic_benchmark.png"):
         assert (tmp_path / name).stat().st_size > 100
+

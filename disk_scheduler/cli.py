@@ -3,6 +3,7 @@
     python -m disk_scheduler                      interactive mode (prompts)
     python -m disk_scheduler run  --head 53 --queue 98,183,37,122,14,124,65,67 --size 200 --direction left
     python -m disk_scheduler run  --input examples/textbook.json --plot outputs/charts
+    python -m disk_scheduler run  -a sstf --explain          step-by-step reasons
     python -m disk_scheduler benchmark --runs 1000 --requests 20
     python -m disk_scheduler dynamic --input examples/starvation_dynamic.json --plot outputs/charts
     python -m disk_scheduler dynamic --runs 50 --rate 0.05
@@ -23,7 +24,7 @@ from typing import Callable, List, Optional
 from . import __version__
 from .algorithms import ALGORITHMS, get_algorithm
 from .benchmark import format_benchmark, run_benchmark, write_benchmark_csv
-from .report import format_comparison, write_csv, write_json
+from .report import format_comparison, format_header, write_csv, write_json
 from .simulator import compare
 from .validation import ValidationError
 from .workload import TEXTBOOK, load_workload, make_workload, parse_queue
@@ -58,6 +59,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--no-count-jump", action="store_true",
                      help="do not add the C-SCAN / C-LOOK return jump to head movement")
     run.add_argument("--summary", action="store_true", help="show only the comparison table")
+    run.add_argument("--explain", action="store_true",
+                     help="explain every move step by step: why the head went there")
     run.add_argument("--json", metavar="FILE", help="also save results as JSON")
     run.add_argument("--csv", metavar="FILE", help="also save the comparison as CSV")
     run.add_argument("--plot", metavar="DIR", help="save charts (PNG) into DIR (needs matplotlib)")
@@ -102,7 +105,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
         except KeyError as exc:
             raise ValidationError(exc.args[0]) from None
     comp = compare(workload, algos, count_jump=not args.no_count_jump)
-    print(format_comparison(comp, detailed=not args.summary))
+    if args.explain:
+        from .explain import explain
+        print(format_header(comp))
+        for r in comp.results:
+            print(explain(r))
+        if len(comp.results) > 1:
+            print(format_comparison(comp, detailed=False).split("\n", 4)[-1])
+    else:
+        print(format_comparison(comp, detailed=not args.summary))
 
     if args.json:
         print(f"\nSaved JSON  -> {write_json(comp, args.json)}")

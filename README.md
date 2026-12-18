@@ -66,6 +66,7 @@ A full explanation with worked examples is in [`docs/ALGORITHMS.md`](docs/ALGORI
   waiting time, worst-case wait (starvation) and how evenly the disk regions are served.
 - **Benchmarks** over hundreds of random workloads with a fixed seed (reproducible).
 - **Charts**: classic seek-sequence diagrams, comparison bars, head-position-over-time plots.
+- **Step-by-step explanations** (`--explain`): every move with the rule that caused it.
 - **Input** from command-line flags, interactive prompts or JSON files.
 - **Output** as a readable report, JSON or CSV.
 - **Switchable C-SCAN/C-LOOK jump accounting** (textbooks disagree whether to count it).
@@ -108,6 +109,7 @@ python -m disk_scheduler run --head 53 --queue 98,183,37,122,14,124,65,67 --size
 python -m disk_scheduler run --input examples/textbook.json
 python -m disk_scheduler run -i examples/textbook.json -a sstf,scan,look --summary
 python -m disk_scheduler run -i examples/textbook.json --no-count-jump
+python -m disk_scheduler run -i examples/textbook.json -a sstf --explain    # why each move happened
 python -m disk_scheduler run -i examples/textbook.json --json out.json --csv out.csv --plot charts/
 ```
 
