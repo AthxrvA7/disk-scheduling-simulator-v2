@@ -71,7 +71,7 @@ A full explanation with worked examples is in [`docs/ALGORITHMS.md`](docs/ALGORI
 - **Switchable C-SCAN/C-LOOK jump accounting** (textbooks disagree whether to count it).
 - **Input validation** with clear messages; interactive mode re-asks instead of crashing.
 - **478 automated tests** (hand-checked textbook values + property tests on random input),
-  ~97% code coverage, linted with ruff, CI on Python 3.9 to 3.13.
+  ~97% code coverage, linted with ruff, CI on Python 3.11 to 3.13 (also tested on 3.9).
 
 ## Quick start
 

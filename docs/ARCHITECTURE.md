@@ -224,5 +224,5 @@ The CLI, reports, JSON/CSV, charts and benchmarks pick it up automatically.
 
 - **pytest** with coverage (about 97%).
 - **ruff** for linting and import order.
-- **GitHub Actions** runs lint and tests on Python 3.9, 3.11 and 3.13 for every push
+- **GitHub Actions** runs lint and tests on Python 3.11, 3.12 and 3.13 for every push
   and pull request.

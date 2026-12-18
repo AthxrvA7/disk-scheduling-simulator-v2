@@ -16,7 +16,7 @@ Restructured from a single script into a tested package.
 - JSON input files; JSON and CSV export.
 - `--no-count-jump` option for C-SCAN/C-LOOK.
 - `--algorithms` to run a subset; `--summary` for the table only; `list` command.
-- 478 automated tests, ruff linting, GitHub Actions CI on Python 3.9-3.13.
+- 478 automated tests, ruff linting, GitHub Actions CI on Python 3.11-3.13.
 - Documentation: architecture, algorithm guide with worked examples.
 
 ### Changed
