@@ -1,0 +1,7 @@
+algorithm,service_order,total_head_movement,average_seek,max_seek,average_response,max_response,response_std_dev,direction_changes
+FCFS,20 60 90 130 170,230,46.0,80,154.0,230,52.38,1
+SSTF,90 60 20 130 170,230,46.0,110,110.0,230,85.56,1
+SCAN,130 170 90 60 20,278,55.6,109,164.8,278,97.16,1
+C-SCAN,130 170 20 60 90,388,77.6,199,232.8,388,151.43,2
+LOOK,130 170 90 60 20,220,44.0,80,130.0,220,70.14,1
+C-LOOK,130 170 20 60 90,290,58.0,150,174.0,290,104.42,2

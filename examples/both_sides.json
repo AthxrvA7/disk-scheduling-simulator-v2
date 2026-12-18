@@ -1,0 +1,13 @@
+{
+  "description": "Test 3 - requests on both sides of the head.",
+  "head": 100,
+  "requests": [
+    20,
+    60,
+    90,
+    130,
+    170
+  ],
+  "disk_size": 200,
+  "direction": "right"
+}

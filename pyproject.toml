@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disk-scheduler"
+version = "2.0.0"
+description = "Simulator and comparison of OS disk scheduling algorithms: FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Darsh Mahobia" },
+    { name = "Atharva Ingale" },
+    { name = "Rachit Sharma" },
+    { name = "Piyush Mishra" },
+]
+keywords = ["operating-systems", "disk-scheduling", "simulation", "sstf", "scan", "c-scan", "look"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Education",
+    "Topic :: System :: Operating System",
+]
+dependencies = []  # the simulator itself uses only the standard library
+
+[project.urls]
+Repository = "https://github.com/AthxrvA7/disk-scheduling-simulator-v2"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.5", "matplotlib>=3.5"]
+
+[project.scripts]
+disk-scheduler = "disk_scheduler.cli:main"
+
+[tool.setuptools]
+packages = ["disk_scheduler"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["disk_scheduler"]
+omit = ["disk_scheduler/__main__.py"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B008"]

@@ -1,0 +1,25 @@
+$ python -m disk_scheduler run --input examples/textbook.json --plot outputs/charts/textbook --summary
+DISK SCHEDULING SIMULATOR
+Disk size = 200 (cylinders 0-199) | Head = 53 | Direction = left
+Request queue = [98, 183, 37, 122, 14, 124, 65, 67]
+C-SCAN/C-LOOK return jump: counted
+
+COMPARISON
+Algorithm      Total  Avg seek  Max seek  Avg resp  Max resp   Resp SD Reversals
+--------------------------------------------------------------------------------
+FCFS             640     80.00       146    392.25       640    214.01         6
+SSTF             236     29.50        84    109.50       236     80.07         2
+SCAN             236     29.50        65    129.00       236     68.40         1
+C-SCAN           386     48.25       199    262.75       386    140.33         2
+LOOK             208     26.00        59    108.00       208     58.34         1
+C-LOOK           326     40.75       169    217.75       326    115.36         2
+
+Total = total head movement (cylinders); Avg seek = Total / requests;
+Max seek = longest single move; resp = head movement until a request is served
+(a proxy for waiting time): Avg / Max / SD. Lower SD = fairer. Reversals =
+times the arm changes direction.
+
+Least head movement : LOOK (total = 208)
+Most uniform wait   : LOOK (response SD = 58.34)
+Note: starvation only shows up when requests keep arriving - see the 'dynamic' command.
+Saved charts -> outputs/charts/textbook/

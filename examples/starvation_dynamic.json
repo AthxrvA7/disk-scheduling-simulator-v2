@@ -1,0 +1,416 @@
+{
+ "description": "Starvation demo. A steady stream of requests near cylinder 100 (alternating 96 and 104, one every 4 time units) keeps the head busy. Two far requests (cylinders 190 and 10) arrive at t=5. SSTF keeps choosing the nearby stream and makes the far requests wait until the stream stops.",
+ "head": 100,
+ "disk_size": 200,
+ "direction": "right",
+ "requests": [
+  {
+   "arrival": 0,
+   "cylinder": 96
+  },
+  {
+   "arrival": 4,
+   "cylinder": 104
+  },
+  {
+   "arrival": 5,
+   "cylinder": 190
+  },
+  {
+   "arrival": 5,
+   "cylinder": 10
+  },
+  {
+   "arrival": 8,
+   "cylinder": 96
+  },
+  {
+   "arrival": 12,
+   "cylinder": 104
+  },
+  {
+   "arrival": 16,
+   "cylinder": 96
+  },
+  {
+   "arrival": 20,
+   "cylinder": 104
+  },
+  {
+   "arrival": 24,
+   "cylinder": 96
+  },
+  {
+   "arrival": 28,
+   "cylinder": 104
+  },
+  {
+   "arrival": 32,
+   "cylinder": 96
+  },
+  {
+   "arrival": 36,
+   "cylinder": 104
+  },
+  {
+   "arrival": 40,
+   "cylinder": 96
+  },
+  {
+   "arrival": 44,
+   "cylinder": 104
+  },
+  {
+   "arrival": 48,
+   "cylinder": 96
+  },
+  {
+   "arrival": 52,
+   "cylinder": 104
+  },
+  {
+   "arrival": 56,
+   "cylinder": 96
+  },
+  {
+   "arrival": 60,
+   "cylinder": 104
+  },
+  {
+   "arrival": 64,
+   "cylinder": 96
+  },
+  {
+   "arrival": 68,
+   "cylinder": 104
+  },
+  {
+   "arrival": 72,
+   "cylinder": 96
+  },
+  {
+   "arrival": 76,
+   "cylinder": 104
+  },
+  {
+   "arrival": 80,
+   "cylinder": 96
+  },
+  {
+   "arrival": 84,
+   "cylinder": 104
+  },
+  {
+   "arrival": 88,
+   "cylinder": 96
+  },
+  {
+   "arrival": 92,
+   "cylinder": 104
+  },
+  {
+   "arrival": 96,
+   "cylinder": 96
+  },
+  {
+   "arrival": 100,
+   "cylinder": 104
+  },
+  {
+   "arrival": 104,
+   "cylinder": 96
+  },
+  {
+   "arrival": 108,
+   "cylinder": 104
+  },
+  {
+   "arrival": 112,
+   "cylinder": 96
+  },
+  {
+   "arrival": 116,
+   "cylinder": 104
+  },
+  {
+   "arrival": 120,
+   "cylinder": 96
+  },
+  {
+   "arrival": 124,
+   "cylinder": 104
+  },
+  {
+   "arrival": 128,
+   "cylinder": 96
+  },
+  {
+   "arrival": 132,
+   "cylinder": 104
+  },
+  {
+   "arrival": 136,
+   "cylinder": 96
+  },
+  {
+   "arrival": 140,
+   "cylinder": 104
+  },
+  {
+   "arrival": 144,
+   "cylinder": 96
+  },
+  {
+   "arrival": 148,
+   "cylinder": 104
+  },
+  {
+   "arrival": 152,
+   "cylinder": 96
+  },
+  {
+   "arrival": 156,
+   "cylinder": 104
+  },
+  {
+   "arrival": 160,
+   "cylinder": 96
+  },
+  {
+   "arrival": 164,
+   "cylinder": 104
+  },
+  {
+   "arrival": 168,
+   "cylinder": 96
+  },
+  {
+   "arrival": 172,
+   "cylinder": 104
+  },
+  {
+   "arrival": 176,
+   "cylinder": 96
+  },
+  {
+   "arrival": 180,
+   "cylinder": 104
+  },
+  {
+   "arrival": 184,
+   "cylinder": 96
+  },
+  {
+   "arrival": 188,
+   "cylinder": 104
+  },
+  {
+   "arrival": 192,
+   "cylinder": 96
+  },
+  {
+   "arrival": 196,
+   "cylinder": 104
+  },
+  {
+   "arrival": 200,
+   "cylinder": 96
+  },
+  {
+   "arrival": 204,
+   "cylinder": 104
+  },
+  {
+   "arrival": 208,
+   "cylinder": 96
+  },
+  {
+   "arrival": 212,
+   "cylinder": 104
+  },
+  {
+   "arrival": 216,
+   "cylinder": 96
+  },
+  {
+   "arrival": 220,
+   "cylinder": 104
+  },
+  {
+   "arrival": 224,
+   "cylinder": 96
+  },
+  {
+   "arrival": 228,
+   "cylinder": 104
+  },
+  {
+   "arrival": 232,
+   "cylinder": 96
+  },
+  {
+   "arrival": 236,
+   "cylinder": 104
+  },
+  {
+   "arrival": 240,
+   "cylinder": 96
+  },
+  {
+   "arrival": 244,
+   "cylinder": 104
+  },
+  {
+   "arrival": 248,
+   "cylinder": 96
+  },
+  {
+   "arrival": 252,
+   "cylinder": 104
+  },
+  {
+   "arrival": 256,
+   "cylinder": 96
+  },
+  {
+   "arrival": 260,
+   "cylinder": 104
+  },
+  {
+   "arrival": 264,
+   "cylinder": 96
+  },
+  {
+   "arrival": 268,
+   "cylinder": 104
+  },
+  {
+   "arrival": 272,
+   "cylinder": 96
+  },
+  {
+   "arrival": 276,
+   "cylinder": 104
+  },
+  {
+   "arrival": 280,
+   "cylinder": 96
+  },
+  {
+   "arrival": 284,
+   "cylinder": 104
+  },
+  {
+   "arrival": 288,
+   "cylinder": 96
+  },
+  {
+   "arrival": 292,
+   "cylinder": 104
+  },
+  {
+   "arrival": 296,
+   "cylinder": 96
+  },
+  {
+   "arrival": 300,
+   "cylinder": 104
+  },
+  {
+   "arrival": 304,
+   "cylinder": 96
+  },
+  {
+   "arrival": 308,
+   "cylinder": 104
+  },
+  {
+   "arrival": 312,
+   "cylinder": 96
+  },
+  {
+   "arrival": 316,
+   "cylinder": 104
+  },
+  {
+   "arrival": 320,
+   "cylinder": 96
+  },
+  {
+   "arrival": 324,
+   "cylinder": 104
+  },
+  {
+   "arrival": 328,
+   "cylinder": 96
+  },
+  {
+   "arrival": 332,
+   "cylinder": 104
+  },
+  {
+   "arrival": 336,
+   "cylinder": 96
+  },
+  {
+   "arrival": 340,
+   "cylinder": 104
+  },
+  {
+   "arrival": 344,
+   "cylinder": 96
+  },
+  {
+   "arrival": 348,
+   "cylinder": 104
+  },
+  {
+   "arrival": 352,
+   "cylinder": 96
+  },
+  {
+   "arrival": 356,
+   "cylinder": 104
+  },
+  {
+   "arrival": 360,
+   "cylinder": 96
+  },
+  {
+   "arrival": 364,
+   "cylinder": 104
+  },
+  {
+   "arrival": 368,
+   "cylinder": 96
+  },
+  {
+   "arrival": 372,
+   "cylinder": 104
+  },
+  {
+   "arrival": 376,
+   "cylinder": 96
+  },
+  {
+   "arrival": 380,
+   "cylinder": 104
+  },
+  {
+   "arrival": 384,
+   "cylinder": 96
+  },
+  {
+   "arrival": 388,
+   "cylinder": 104
+  },
+  {
+   "arrival": 392,
+   "cylinder": 96
+  },
+  {
+   "arrival": 396,
+   "cylinder": 104
+  }
+ ]
+}

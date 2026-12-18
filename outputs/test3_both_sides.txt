@@ -1,0 +1,62 @@
+$ python -m disk_scheduler run --input examples/both_sides.json --json outputs/json/test3_both_sides.json --csv outputs/csv/test3_both_sides.csv
+DISK SCHEDULING SIMULATOR
+Disk size = 200 (cylinders 0-199) | Head = 100 | Direction = right
+Request queue = [20, 60, 90, 130, 170]
+C-SCAN/C-LOOK return jump: counted
+
+[FCFS]
+Service order : 20, 60, 90, 130, 170
+Head movement : 100->20(80), 20->60(40), 60->90(30), 90->130(40), 130->170(40)
+Total head movement = 230 | Average seek = 46.00 | Worst wait = 230
+
+[SSTF]
+Service order : 90, 60, 20, 130, 170
+Head movement : 100->90(10), 90->60(30), 60->20(40), 20->130(110),
+                130->170(40)
+Total head movement = 230 | Average seek = 46.00 | Worst wait = 230
+
+[SCAN]
+Service order : 130, 170, 90, 60, 20
+Head movement : 100->130(30), 130->170(40), 170->199(29,end), 199->90(109),
+                90->60(30), 60->20(40)
+Total head movement = 278 | Average seek = 55.60 | Worst wait = 278
+
+[C-SCAN]
+Service order : 130, 170, 20, 60, 90
+Head movement : 100->130(30), 130->170(40), 170->199(29,end),
+                199->0(199,jump), 0->20(20), 20->60(40), 60->90(30)
+Total head movement = 388 | Average seek = 77.60 | Worst wait = 388
+
+[LOOK]
+Service order : 130, 170, 90, 60, 20
+Head movement : 100->130(30), 130->170(40), 170->90(80), 90->60(30),
+                60->20(40)
+Total head movement = 220 | Average seek = 44.00 | Worst wait = 220
+
+[C-LOOK]
+Service order : 130, 170, 20, 60, 90
+Head movement : 100->130(30), 130->170(40), 170->20(150,jump), 20->60(40),
+                60->90(30)
+Total head movement = 290 | Average seek = 58.00 | Worst wait = 290
+
+COMPARISON
+Algorithm      Total  Avg seek  Max seek  Avg resp  Max resp   Resp SD Reversals
+--------------------------------------------------------------------------------
+FCFS             230     46.00        80    154.00       230     52.38         1
+SSTF             230     46.00       110    110.00       230     85.56         1
+SCAN             278     55.60       109    164.80       278     97.16         1
+C-SCAN           388     77.60       199    232.80       388    151.43         2
+LOOK             220     44.00        80    130.00       220     70.14         1
+C-LOOK           290     58.00       150    174.00       290    104.42         2
+
+Total = total head movement (cylinders); Avg seek = Total / requests;
+Max seek = longest single move; resp = head movement until a request is served
+(a proxy for waiting time): Avg / Max / SD. Lower SD = fairer. Reversals =
+times the arm changes direction.
+
+Least head movement : LOOK (total = 220)
+Most uniform wait   : FCFS (response SD = 52.38)
+Note: starvation only shows up when requests keep arriving - see the 'dynamic' command.
+
+Saved JSON  -> outputs/json/test3_both_sides.json
+Saved CSV   -> outputs/csv/test3_both_sides.csv

@@ -1,0 +1,70 @@
+$ python -m disk_scheduler run --input examples/large_disk.json --json outputs/json/test6_large_disk.json --csv outputs/csv/test6_large_disk.csv
+DISK SCHEDULING SIMULATOR
+Disk size = 5000 (cylinders 0-4999) | Head = 2500 | Direction = left
+Request queue = [2510, 2490, 4900, 120, 2505, 2505, 3000, 10, 4999, 2600]
+C-SCAN/C-LOOK return jump: counted
+
+[FCFS]
+Service order : 2510, 2490, 4900, 120, 2505, 2505, 3000, 10, 4999, 2600
+Head movement : 2500->2510(10), 2510->2490(20), 2490->4900(2410),
+                4900->120(4780), 120->2505(2385), 2505->2505(0),
+                2505->3000(495), 3000->10(2990), 10->4999(4989),
+                4999->2600(2399)
+Total head movement = 20478 | Average seek = 2047.80 | Worst wait = 20478
+
+[SSTF]
+Service order : 2505, 2505, 2510, 2490, 2600, 3000, 4900, 4999, 120, 10
+Head movement : 2500->2505(5), 2505->2505(0), 2505->2510(5), 2510->2490(20),
+                2490->2600(110), 2600->3000(400), 3000->4900(1900),
+                4900->4999(99), 4999->120(4879), 120->10(110)
+Total head movement = 7528 | Average seek = 752.80 | Worst wait = 7528
+
+[SCAN]
+Service order : 2490, 120, 10, 2505, 2505, 2510, 2600, 3000, 4900, 4999
+Head movement : 2500->2490(10), 2490->120(2370), 120->10(110), 10->0(10,end),
+                0->2505(2505), 2505->2505(0), 2505->2510(5), 2510->2600(90),
+                2600->3000(400), 3000->4900(1900), 4900->4999(99)
+Total head movement = 7499 | Average seek = 749.90 | Worst wait = 7499
+
+[C-SCAN]
+Service order : 2490, 120, 10, 4999, 4900, 3000, 2600, 2510, 2505, 2505
+Head movement : 2500->2490(10), 2490->120(2370), 120->10(110), 10->0(10,end),
+                0->4999(4999,jump), 4999->4900(99), 4900->3000(1900),
+                3000->2600(400), 2600->2510(90), 2510->2505(5), 2505->2505(0)
+Total head movement = 9993 | Average seek = 999.30 | Worst wait = 9993
+
+[LOOK]
+Service order : 2490, 120, 10, 2505, 2505, 2510, 2600, 3000, 4900, 4999
+Head movement : 2500->2490(10), 2490->120(2370), 120->10(110), 10->2505(2495),
+                2505->2505(0), 2505->2510(5), 2510->2600(90), 2600->3000(400),
+                3000->4900(1900), 4900->4999(99)
+Total head movement = 7479 | Average seek = 747.90 | Worst wait = 7479
+
+[C-LOOK]
+Service order : 2490, 120, 10, 4999, 4900, 3000, 2600, 2510, 2505, 2505
+Head movement : 2500->2490(10), 2490->120(2370), 120->10(110),
+                10->4999(4989,jump), 4999->4900(99), 4900->3000(1900),
+                3000->2600(400), 2600->2510(90), 2510->2505(5), 2505->2505(0)
+Total head movement = 9973 | Average seek = 997.30 | Worst wait = 9973
+
+COMPARISON
+Algorithm      Total  Avg seek  Max seek  Avg resp  Max resp   Resp SD Reversals
+--------------------------------------------------------------------------------
+FCFS           20478   2047.80      4989   9065.70     20478   6635.38         7
+SSTF            7528    752.80      4879   2065.50      7528   2859.14         3
+SCAN            7499    749.90      2505   4539.90      7499   2195.74         1
+C-SCAN          9993    999.30      4999   6934.70      9993   3641.31         2
+LOOK            7479    747.90      2495   4525.90      7479   2187.79         1
+C-LOOK          9973    997.30      4989   6920.70      9973   3632.56         2
+
+Total = total head movement (cylinders); Avg seek = Total / requests;
+Max seek = longest single move; resp = head movement until a request is served
+(a proxy for waiting time): Avg / Max / SD. Lower SD = fairer. Reversals =
+times the arm changes direction.
+
+Least head movement : LOOK (total = 7479)
+Most uniform wait   : LOOK (response SD = 2187.79)
+Note: starvation only shows up when requests keep arriving - see the 'dynamic' command.
+
+Saved JSON  -> outputs/json/test6_large_disk.json
+Saved CSV   -> outputs/csv/test6_large_disk.csv

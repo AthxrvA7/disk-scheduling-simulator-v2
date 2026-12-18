@@ -1,0 +1,21 @@
+$ python -m disk_scheduler dynamic --input examples/starvation_dynamic.json --json outputs/json/starvation_dynamic.json --plot outputs/charts/starvation
+DYNAMIC SIMULATION (requests arrive over time) - starvation_dynamic
+102 requests | disk size 200 | head 100 | direction right | last arrival at t=396
+
+Algorithm   Movement  Avg wait  Max wait   Wait SD  Region spr   Finish  Worst cyl
+----------------------------------------------------------------------------------
+FCFS            1140     532.1       744     143.5       446.1     1140        104
+SSTF             670      17.2       665      80.0       659.0      670        190
+SCAN             402      99.9       283      60.4       198.0      402         10
+C-SCAN           402     196.0       394     115.3       218.0      402         96
+LOOK             404      82.1       273      58.2       193.0      404         10
+C-LOOK           404     161.2       356     110.9       180.0      404         96
+
+Wait = time served - time arrived (1 time unit = moving 1 cylinder).
+Region spr = difference between the best and worst mean wait across 5 disk regions.
+Worst cyl = cylinder of the request that waited longest.
+Lowest average wait : SSTF (17.2)
+Lowest maximum wait : LOOK (273)
+
+Saved JSON  -> outputs/json/starvation_dynamic.json
+Saved charts -> outputs/charts/starvation/

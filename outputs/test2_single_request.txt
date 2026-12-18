@@ -1,0 +1,57 @@
+$ python -m disk_scheduler run --input examples/single_request.json --json outputs/json/test2_single_request.json --csv outputs/csv/test2_single_request.csv
+DISK SCHEDULING SIMULATOR
+Disk size = 200 (cylinders 0-199) | Head = 50 | Direction = right
+Request queue = [80]
+C-SCAN/C-LOOK return jump: counted
+
+[FCFS]
+Service order : 80
+Head movement : 50->80(30)
+Total head movement = 30 | Average seek = 30.00 | Worst wait = 30
+
+[SSTF]
+Service order : 80
+Head movement : 50->80(30)
+Total head movement = 30 | Average seek = 30.00 | Worst wait = 30
+
+[SCAN]
+Service order : 80
+Head movement : 50->80(30), 80->199(119,end)
+Total head movement = 149 | Average seek = 149.00 | Worst wait = 30
+
+[C-SCAN]
+Service order : 80
+Head movement : 50->80(30), 80->199(119,end)
+Total head movement = 149 | Average seek = 149.00 | Worst wait = 30
+
+[LOOK]
+Service order : 80
+Head movement : 50->80(30)
+Total head movement = 30 | Average seek = 30.00 | Worst wait = 30
+
+[C-LOOK]
+Service order : 80
+Head movement : 50->80(30)
+Total head movement = 30 | Average seek = 30.00 | Worst wait = 30
+
+COMPARISON
+Algorithm      Total  Avg seek  Max seek  Avg resp  Max resp   Resp SD Reversals
+--------------------------------------------------------------------------------
+FCFS              30     30.00        30     30.00        30      0.00         0
+SSTF              30     30.00        30     30.00        30      0.00         0
+SCAN             149    149.00       119     30.00        30      0.00         0
+C-SCAN           149    149.00       119     30.00        30      0.00         0
+LOOK              30     30.00        30     30.00        30      0.00         0
+C-LOOK            30     30.00        30     30.00        30      0.00         0
+
+Total = total head movement (cylinders); Avg seek = Total / requests;
+Max seek = longest single move; resp = head movement until a request is served
+(a proxy for waiting time): Avg / Max / SD. Lower SD = fairer. Reversals =
+times the arm changes direction.
+
+Least head movement : FCFS and SSTF and LOOK and C-LOOK (total = 30)
+Most uniform wait   : FCFS and SSTF and SCAN and C-SCAN and LOOK and C-LOOK (response SD = 0.00)
+Note: starvation only shows up when requests keep arriving - see the 'dynamic' command.
+
+Saved JSON  -> outputs/json/test2_single_request.json
+Saved CSV   -> outputs/csv/test2_single_request.csv

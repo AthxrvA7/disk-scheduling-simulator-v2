@@ -1,0 +1,18 @@
+$ python -m disk_scheduler dynamic --runs 50 --requests 300 --rate 0.05 --plot outputs/charts
+DYNAMIC BENCHMARK (means over random workloads with Poisson arrivals)
+50 runs | 300 requests each | arrival rate 0.05/time unit | disk size 200 | seed 42
+
+Algorithm   Movement  Avg wait  Max wait   Wait SD  Region spr
+--------------------------------------------------------------
+FCFS           20240    7162.4   14295.7    4115.7      1253.3
+SSTF            6174     154.2     667.4     119.1        96.5
+SCAN            6175     131.7     376.1      94.3        70.7
+C-SCAN          6236     198.4     396.1     115.7        31.6
+LOOK            6131     125.8     359.7      87.6        74.6
+C-LOOK          6227     184.8     510.6     111.0        75.0
+
+All values are means over the runs. 1 time unit = moving the head 1 cylinder.
+Lowest average wait : LOOK
+Lowest maximum wait : LOOK
+Most uniform across the disk (lowest region spread): C-SCAN
+Saved chart -> outputs/charts/dynamic_benchmark.png

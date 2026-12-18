@@ -1,0 +1,20 @@
+$ python -m disk_scheduler benchmark --runs 1000 --requests 20 --csv outputs/csv/benchmark.csv --plot outputs/charts/benchmark.png
+BENCHMARK
+1000 random workloads | 20 requests each | disk size 200 | seed 42 | jump counted
+
+Algorithm   Mean total  Mean avg resp  Mean max resp  Mean resp SD    Wins
+--------------------------------------------------------------------------
+FCFS            1332.0          698.0         1332.0         387.6       0
+SSTF             253.9          116.0          253.9          81.2     668
+SCAN             280.0          132.4          279.6          87.9      68
+C-SCAN           378.6          198.4          378.1         121.5       4
+LOOK             263.4          123.8          263.4          82.3     735
+C-LOOK           345.0          180.9          345.0         109.3      64
+
+Wins = workloads where the algorithm had the least total head movement (ties count).
+Lowest mean head movement : SSTF (253.9)
+Lowest mean response SD   : SSTF (81.2)
+For fairness under continuous arrivals, run the 'dynamic' command.
+
+Saved CSV   -> outputs/csv/benchmark.csv
+Saved chart -> outputs/charts/benchmark.png

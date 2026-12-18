@@ -1,0 +1,13 @@
+{
+  "description": "Test 4 - head at cylinder 0, every request ahead of it.",
+  "head": 0,
+  "requests": [
+    40,
+    10,
+    150,
+    75,
+    120
+  ],
+  "disk_size": 200,
+  "direction": "right"
+}

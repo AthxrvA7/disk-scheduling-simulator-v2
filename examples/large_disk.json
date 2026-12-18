@@ -1,0 +1,18 @@
+{
+  "description": "Test 6 - bigger disk (5000 cylinders) with clustered requests and a duplicate.",
+  "head": 2500,
+  "requests": [
+    2510,
+    2490,
+    4900,
+    120,
+    2505,
+    2505,
+    3000,
+    10,
+    4999,
+    2600
+  ],
+  "disk_size": 5000,
+  "direction": "left"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Test 1 - classic textbook example (Silberschatz/Galvin), head moving towards 0.",
+  "head": 53,
+  "requests": [
+    98,
+    183,
+    37,
+    122,
+    14,
+    124,
+    65,
+    67
+  ],
+  "disk_size": 200,
+  "direction": "left"
+}

@@ -1,0 +1,419 @@
+{
+  "workload": {
+    "head": 100,
+    "requests": [
+      20,
+      60,
+      90,
+      130,
+      170
+    ],
+    "disk_size": 200,
+    "direction": "right"
+  },
+  "count_jump": true,
+  "results": [
+    {
+      "algorithm": "FCFS",
+      "service_order": [
+        20,
+        60,
+        90,
+        130,
+        170
+      ],
+      "path": [
+        100,
+        20,
+        60,
+        90,
+        130,
+        170
+      ],
+      "moves": [
+        {
+          "from": 100,
+          "to": 20,
+          "distance": 80,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 20,
+          "to": 60,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 60,
+          "to": 90,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 90,
+          "to": 130,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 130,
+          "to": 170,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        }
+      ],
+      "total_head_movement": 230,
+      "average_seek": 46.0,
+      "max_seek": 80,
+      "direction_changes": 1,
+      "average_response": 154.0,
+      "max_response": 230,
+      "response_std_dev": 52.38
+    },
+    {
+      "algorithm": "SSTF",
+      "service_order": [
+        90,
+        60,
+        20,
+        130,
+        170
+      ],
+      "path": [
+        100,
+        90,
+        60,
+        20,
+        130,
+        170
+      ],
+      "moves": [
+        {
+          "from": 100,
+          "to": 90,
+          "distance": 10,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 90,
+          "to": 60,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 60,
+          "to": 20,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 20,
+          "to": 130,
+          "distance": 110,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 130,
+          "to": 170,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        }
+      ],
+      "total_head_movement": 230,
+      "average_seek": 46.0,
+      "max_seek": 110,
+      "direction_changes": 1,
+      "average_response": 110.0,
+      "max_response": 230,
+      "response_std_dev": 85.56
+    },
+    {
+      "algorithm": "SCAN",
+      "service_order": [
+        130,
+        170,
+        90,
+        60,
+        20
+      ],
+      "path": [
+        100,
+        130,
+        170,
+        199,
+        90,
+        60,
+        20
+      ],
+      "moves": [
+        {
+          "from": 100,
+          "to": 130,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 130,
+          "to": 170,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 170,
+          "to": 199,
+          "distance": 29,
+          "kind": "boundary",
+          "counted": true
+        },
+        {
+          "from": 199,
+          "to": 90,
+          "distance": 109,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 90,
+          "to": 60,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 60,
+          "to": 20,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        }
+      ],
+      "total_head_movement": 278,
+      "average_seek": 55.6,
+      "max_seek": 109,
+      "direction_changes": 1,
+      "average_response": 164.8,
+      "max_response": 278,
+      "response_std_dev": 97.16
+    },
+    {
+      "algorithm": "C-SCAN",
+      "service_order": [
+        130,
+        170,
+        20,
+        60,
+        90
+      ],
+      "path": [
+        100,
+        130,
+        170,
+        199,
+        0,
+        20,
+        60,
+        90
+      ],
+      "moves": [
+        {
+          "from": 100,
+          "to": 130,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 130,
+          "to": 170,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 170,
+          "to": 199,
+          "distance": 29,
+          "kind": "boundary",
+          "counted": true
+        },
+        {
+          "from": 199,
+          "to": 0,
+          "distance": 199,
+          "kind": "jump",
+          "counted": true
+        },
+        {
+          "from": 0,
+          "to": 20,
+          "distance": 20,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 20,
+          "to": 60,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 60,
+          "to": 90,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        }
+      ],
+      "total_head_movement": 388,
+      "average_seek": 77.6,
+      "max_seek": 199,
+      "direction_changes": 2,
+      "average_response": 232.8,
+      "max_response": 388,
+      "response_std_dev": 151.43
+    },
+    {
+      "algorithm": "LOOK",
+      "service_order": [
+        130,
+        170,
+        90,
+        60,
+        20
+      ],
+      "path": [
+        100,
+        130,
+        170,
+        90,
+        60,
+        20
+      ],
+      "moves": [
+        {
+          "from": 100,
+          "to": 130,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 130,
+          "to": 170,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 170,
+          "to": 90,
+          "distance": 80,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 90,
+          "to": 60,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 60,
+          "to": 20,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        }
+      ],
+      "total_head_movement": 220,
+      "average_seek": 44.0,
+      "max_seek": 80,
+      "direction_changes": 1,
+      "average_response": 130.0,
+      "max_response": 220,
+      "response_std_dev": 70.14
+    },
+    {
+      "algorithm": "C-LOOK",
+      "service_order": [
+        130,
+        170,
+        20,
+        60,
+        90
+      ],
+      "path": [
+        100,
+        130,
+        170,
+        20,
+        60,
+        90
+      ],
+      "moves": [
+        {
+          "from": 100,
+          "to": 130,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 130,
+          "to": 170,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 170,
+          "to": 20,
+          "distance": 150,
+          "kind": "jump",
+          "counted": true
+        },
+        {
+          "from": 20,
+          "to": 60,
+          "distance": 40,
+          "kind": "service",
+          "counted": true
+        },
+        {
+          "from": 60,
+          "to": 90,
+          "distance": 30,
+          "kind": "service",
+          "counted": true
+        }
+      ],
+      "total_head_movement": 290,
+      "average_seek": 58.0,
+      "max_seek": 150,
+      "direction_changes": 2,
+      "average_response": 174.0,
+      "max_response": 290,
+      "response_std_dev": 104.42
+    }
+  ],
+  "least_movement": [
+    "LOOK"
+  ],
+  "most_uniform_wait": [
+    "FCFS"
+  ]
+}

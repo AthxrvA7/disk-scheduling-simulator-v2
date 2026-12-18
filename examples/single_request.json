@@ -1,0 +1,9 @@
+{
+  "description": "Test 2 - single request: shows SCAN/C-SCAN travelling to the disk end for nothing.",
+  "head": 50,
+  "requests": [
+    80
+  ],
+  "disk_size": 200,
+  "direction": "right"
+}
