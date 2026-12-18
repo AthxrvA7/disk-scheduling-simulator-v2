@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [
-    { name = "Darsh Mahobia" },
     { name = "Atharva Ingale" },
+    { name = "Darsh Mahobia" },
     { name = "Rachit Sharma" },
     { name = "Piyush Mishra" },
 ]
