@@ -15,6 +15,10 @@ This document explains how the simulator is built and why it is built that way.
 
 ## 2. Layers
 
+![Architecture](images/architecture.png)
+
+The same structure as a Mermaid diagram:
+
 ```mermaid
 flowchart TB
     subgraph Interface
@@ -51,6 +55,8 @@ be replaced (for example by a web page) without touching the core.
 
 ## 3. Data flow in batch mode
 
+![Program flowchart](images/flowchart.png)
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -74,6 +80,8 @@ sequenceDiagram
 ```
 
 ## 4. The data model
+
+![Data model](images/classes.png)
 
 ```mermaid
 classDiagram
@@ -170,6 +178,8 @@ check every request was served exactly once
 (ties included).
 
 ## 7. Dynamic engine (`dynamic.py`)
+
+![Dynamic engine loop](images/dynamic.png)
 
 Batch mode cannot show starvation because nothing new ever arrives. The dynamic engine
 adds a clock:

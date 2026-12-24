@@ -5,8 +5,9 @@
 ![Dependencies](https://img.shields.io/badge/core%20dependencies-none-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-An Operating Systems project that simulates, measures and compares the six classic
-**disk scheduling algorithms**: **FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK**.
+A Python simulator that runs, measures and compares the six classic operating-system
+**disk scheduling algorithms**: **FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK**, and
+explains every move the disk head makes.
 
 It answers two questions:
 
@@ -27,12 +28,13 @@ The core simulator uses only the Python standard library. Charts need `matplotli
 - [Features](#features)
 - [Quick start](#quick-start)
 - [Usage](#usage)
+- [Step-by-step mode](#step-by-step-mode)
 - [Results](#results)
 - [Project structure](#project-structure)
 - [Architecture](#architecture)
 - [Testing](#testing)
 - [Assumptions and limitations](#assumptions-and-limitations)
-- [Team](#team)
+- [Author](#author)
 
 ---
 
@@ -113,7 +115,7 @@ python -m disk_scheduler run -i examples/textbook.json -a sstf --explain    # wh
 python -m disk_scheduler run -i examples/textbook.json --json out.json --csv out.csv --plot charts/
 ```
 
-The version 1 command still works: `python disk_scheduling.py --head 53 --queue ...`.
+A short launcher is also included: `python disk_scheduling.py --head 53 --queue ...` does the same as `run`.
 
 Sample output (shortened):
 
@@ -167,6 +169,40 @@ Batch mode (`examples/textbook.json`):
 Dynamic mode: each request has an arrival time, as `{"arrival": 5, "cylinder": 190}` or `[5, 190]`.
 
 `direction` is `left` (towards cylinder 0) or `right` (towards the last cylinder).
+
+## Step-by-step mode
+
+`--explain` prints every move with the distance, the running total and the rule that caused
+it, so you can follow an algorithm's decisions one at a time:
+
+```bash
+python -m disk_scheduler run -a sstf,look --explain
+```
+
+```text
+[SSTF] Serve the nearest pending request next.
+Start: head at 53, moving left (towards 0), disk 0-199
+
+Step  Move          Dist   Total  Why
+------------------------------------------------------------------------------
+   1  53 -> 65        12      12  nearest pending: 65 (12), 67 (14), 37 (16),
+                                  14 (39) +4 more
+   2  65 -> 67         2      14  nearest pending: 67 (2), 37 (28), 98 (33),
+                                  14 (51) +3 more
+   3  67 -> 37        30      44  nearest pending: 37 (30), 98 (31), 14 (53),
+                                  122 (55) +2 more
+   ...
+------------------------------------------------------------------------------
+Total head movement = 236 cylinders = sum of the Dist column
+
+[LOOK] SCAN that reverses at the last request.
+   ...
+   3  14 -> 65        51      90  no more requests to the left: reverse at the
+                                  last request, now moving right (towards 199)
+```
+
+It works with any input, for example
+`python -m disk_scheduler run --head 50 --queue 82,170,43,140,24,16,190 --direction right --explain`.
 
 ## Results
 
@@ -241,10 +277,11 @@ disk-scheduling-simulator-v2/
 │   ├── validation.py          input checks
 │   ├── workload.py            build workloads from text, JSON or at random
 │   ├── report.py              text tables, JSON and CSV export
+│   ├── explain.py             step-by-step reasons for every move (--explain)
 │   ├── visualize.py           charts (matplotlib, optional)
 │   ├── cli.py                 command-line interface
 │   └── __main__.py            enables `python -m disk_scheduler`
-├── disk_scheduling.py         version 1 launcher (old commands still work)
+├── disk_scheduling.py         short launcher (same as `run`)
 ├── tests/                     pytest suite
 ├── examples/                  input files for every test case
 ├── outputs/                   generated results, JSON, CSV and charts
@@ -252,7 +289,7 @@ disk-scheduling-simulator-v2/
 ├── docs/
 │   ├── ARCHITECTURE.md        design, data flow, diagrams
 │   ├── ALGORITHMS.md          theory and worked examples
-│   └── report/                version 1 report and screenshots
+│   └── images/                architecture, flowchart, data model and engine diagrams
 ├── .github/workflows/ci.yml   tests + lint on every push
 ├── pyproject.toml             packaging, pytest and ruff settings
 ├── requirements.txt / requirements-dev.txt
@@ -261,6 +298,8 @@ disk-scheduling-simulator-v2/
 ```
 
 ## Architecture
+
+![Architecture](docs/images/architecture.png)
 
 ```mermaid
 flowchart LR
@@ -313,16 +352,11 @@ The tests check:
 Possible extensions: N-step SCAN and FSCAN, deadline scheduling, rotational latency,
 a web-based animated visualizer.
 
-## Team
+## Author
 
-**Group 16**, Operating Systems Mini Project-Based Learning (PBL). Faculty: Chetan Agrawal.
+**Atharva Ingale** · [@AthxrvA7](https://github.com/AthxrvA7)
 
-| Name | SAP ID |
-|---|---|
-| Atharva Ingale | 590023566 |
-| Darsh Mahobia | 590025635 |
-| Rachit Sharma | 590027931 |
-| Piyush Mishra | 590024892 |
+Issues and pull requests are welcome.
 
 ## References
 

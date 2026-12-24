@@ -27,7 +27,6 @@ Restructured from a single script into a tested package.
 - Requests are tracked by queue position, so duplicates are counted correctly in metrics.
 - Interactive mode asks again after invalid input instead of exiting.
 - Errors go to stderr with exit code 1.
-- The repository now holds the source directly instead of a `.zip` archive.
 
 ### Kept
 - FCFS, SSTF, SCAN and C-SCAN give exactly the same results as version 1.
